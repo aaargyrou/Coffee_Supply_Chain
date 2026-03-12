@@ -1,0 +1,68 @@
+from fastapi import APIRouter
+from api.blockchain_service import get_batches
+
+router = APIRouter()
+
+@router.get("/batches")
+def list_batches():
+    return get_batches()
+
+@router.get("/batch/{batch_id}")
+def get_batch(batch_id: int):
+    batches = get_batches()
+
+    for batch in batches:
+        if batch["batch_id"] == batch_id:
+            return batch
+
+    return {"error": "Batch not found"}
+
+@router.get("/batch/{batch_id}/route")
+def get_batch_route(batch_id: int):
+
+    route = [
+        {"node": "Producer", "location": "Brazil"},
+        {"node": "Storage", "location": "Port Warehouse"},
+        {"node": "Roaster", "location": "Italy"},
+        {"node": "Retailer", "location": "London"}
+    ]
+
+    return {
+        "batch_id": batch_id,
+        "route": route
+    }
+
+@router.get("/batch/{batch_id}/trace")
+def trace_batch(batch_id: int):
+
+    trace = {
+        "batch_id": batch_id,
+        "history": [
+            {
+                "stage": "Harvest",
+                "location": "Brazil",
+                "actor": "Coffee Farm",
+                "timestamp": "2026-03-01"
+            },
+            {
+                "stage": "Storage",
+                "location": "Port Warehouse",
+                "actor": "Exporter",
+                "timestamp": "2026-03-03"
+            },
+            {
+                "stage": "Roasting",
+                "location": "Italy",
+                "actor": "Roaster",
+                "timestamp": "2026-03-07"
+            },
+            {
+                "stage": "Retail",
+                "location": "London",
+                "actor": "Coffee Shop",
+                "timestamp": "2026-03-10"
+            }
+        ]
+    }
+
+    return trace
