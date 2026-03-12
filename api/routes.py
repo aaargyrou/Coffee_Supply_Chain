@@ -66,3 +66,29 @@ def trace_batch(batch_id: int):
     }
 
     return trace
+
+@router.get("/health")
+def health_check():
+    return {
+        "status": "API running",
+        "service": "Coffee Supply Chain Backend"
+    }
+
+@router.get("/supplychain/summary")
+def supplychain_summary():
+    batches = get_batches()
+
+    total_batches = len(batches)
+    total_value_eth = 0.0
+    owners = []
+
+    for batch in batches:
+        value_str = batch["value"].replace(" ETH", "")
+        total_value_eth += float(value_str)
+        owners.append(batch["owner"])
+
+    return {
+        "total_batches": total_batches,
+        "total_value_eth": total_value_eth,
+        "owners": owners
+    }
