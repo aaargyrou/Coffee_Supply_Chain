@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Supply Chain Dashboard</title>
+</head>
+<body class="min-h-screen bg-[#1b120d] text-white overflow-x-hidden">
+
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#2a1b14] via-[#1b120d] to-[#120b08]"></div>
+    <div class="absolute top-[-80px] left-[-60px] h-72 w-72 rounded-full bg-[#8b5e3c]/20 blur-3xl"></div>
+    <div class="absolute top-[20%] right-[-80px] h-96 w-96 rounded-full bg-[#d6a77a]/10 blur-3xl"></div>
+    <div class="absolute bottom-[-120px] left-[20%] h-96 w-96 rounded-full bg-[#5c3b2a]/20 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(#f5e6d3 1px, transparent 1px); background-size: 28px 28px;"></div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 lg:py-14">
+    
+    <section class="relative rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#4b2f22]/40 via-transparent to-[#a06f47]/10"></div>
+      <div class="relative px-8 py-10 lg:px-12 lg:py-14">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#f3d9bc]/20 bg-[#f3d9bc]/10 px-4 py-2 text-sm text-[#f7dfc4] mb-5">
+              <span>☕</span>
+              <span>Blockchain-powered coffee traceability</span>
+            </div>
+
+            <h1 class="text-4xl lg:text-6xl font-bold leading-tight bg-gradient-to-r from-[#fff3e7] via-[#f3cfac] to-[#c58b5a] bg-clip-text text-transparent">
+              Coffee Supply Chain Dashboard
+            </h1>
+
+            <p class="mt-4 text-base lg:text-lg text-[#ecd8c8]/80 max-w-2xl leading-relaxed">
+              Explore coffee batches, blockchain health, wallet accounts, and supply chain insights through a premium dashboard inspired by espresso, crema, and roasted bean tones.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 min-w-[260px]">
+            <div class="rounded-3xl border border-white/10 bg-[#fff6ef]/10 backdrop-blur-xl p-5">
+              <div class="text-3xl mb-2">🫘</div>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#e7c9ad]/60">Network</p>
+              <p class="text-xl font-semibold text-[#fff4ea]">Coffee Chain</p>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-[#fff6ef]/10 backdrop-blur-xl p-5">
+              <div class="text-3xl mb-2">📦</div>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#e7c9ad]/60">Tracking</p>
+              <p class="text-xl font-semibold text-[#fff4ea]">Batches</p>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-[#fff6ef]/10 backdrop-blur-xl p-5">
+              <div class="text-3xl mb-2">🔗</div>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#e7c9ad]/60">Ledger</p>
+              <p class="text-xl font-semibold text-[#fff4ea]">Blockchain</p>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-[#fff6ef]/10 backdrop-blur-xl p-5">
+              <div class="text-3xl mb-2">🚚</div>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#e7c9ad]/60">Flow</p>
+              <p class="text-xl font-semibold text-[#fff4ea]">Supply Path</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
+      <button onclick="loadBatches()" class="group text-left rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#5c3926]/80 to-[#2f1d15]/90 backdrop-blur-xl p-6 shadow-xl hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-300">
+        <div class="flex items-start justify-between mb-5">
+          <div class="text-4xl">📦</div>
+          <div class="rounded-full bg-white/10 px-3 py-1 text-xs text-[#f7dfc4]">Coffee Batches</div>
+        </div>
+        <h2 class="text-2xl font-semibold text-[#fff4ea] group-hover:text-[#ffd8b3] transition">Load Batches</h2>
+        <p class="mt-3 text-[#ead9cb]/75 leading-relaxed">
+          View tracked coffee batch data from across the supply chain journey.
+        </p>
+      </button>
+
+      <button onclick="loadAccounts()" class="group text-left rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#7a5632]/80 to-[#352116]/90 backdrop-blur-xl p-6 shadow-xl hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-300">
+        <div class="flex items-start justify-between mb-5">
+          <div class="text-4xl">🔗</div>
+          <div class="rounded-full bg-white/10 px-3 py-1 text-xs text-[#f7dfc4]">Ledger Access</div>
+        </div>
+        <h2 class="text-2xl font-semibold text-[#fff4ea] group-hover:text-[#ffd8b3] transition">Blockchain Accounts</h2>
+        <p class="mt-3 text-[#ead9cb]/75 leading-relaxed">
+          Inspect available blockchain addresses powering the coffee traceability system.
+        </p>
+      </button>
+
+      <button onclick="loadBlockchainStatus()" class="group text-left rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#8c5b36]/80 to-[#2d1a11]/90 backdrop-blur-xl p-6 shadow-xl hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-300">
+        <div class="flex items-start justify-between mb-5">
+          <div class="text-4xl">⚙️</div>
+          <div class="rounded-full bg-white/10 px-3 py-1 text-xs text-[#f7dfc4]">Node Health</div>
+        </div>
+        <h2 class="text-2xl font-semibold text-[#fff4ea] group-hover:text-[#ffd8b3] transition">Blockchain Status</h2>
+        <p class="mt-3 text-[#ead9cb]/75 leading-relaxed">
+          Check live blockchain connectivity and backend chain communication status.
+        </p>
+      </button>
+
+      <button onclick="loadSummary()" class="group text-left rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#a06f47]/70 to-[#3c2618]/90 backdrop-blur-xl p-6 shadow-xl hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-300">
+        <div class="flex items-start justify-between mb-5">
+          <div class="text-4xl">☕</div>
+          <div class="rounded-full bg-white/10 px-3 py-1 text-xs text-[#f7dfc4]">Insights</div>
+        </div>
+        <h2 class="text-2xl font-semibold text-[#fff4ea] group-hover:text-[#ffd8b3] transition">Supply Chain Summary</h2>
+        <p class="mt-3 text-[#ead9cb]/75 leading-relaxed">
+          Open a cleaner summary of the coffee network with a more polished business view.
+        </p>
+      </button>
+    </section>
+
+    <section class="mt-8 rounded-[2rem] border border-white/10 bg-gradient-to-r from-[#3a2418]/80 to-[#24160f]/80 backdrop-blur-2xl p-6 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <p class="text-sm uppercase tracking-[0.25em] text-[#e7c9ad]/60">Batch Exploration</p>
+          <h2 class="text-3xl font-semibold text-[#fff4ea] mt-2">Trace a Specific Coffee Batch</h2>
+          <p class="mt-2 text-[#ead9cb]/75">Select a batch from the loaded results, then inspect its route or full trace.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 min-w-[180px]">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#e7c9ad]/60">Selected Batch</p>
+            <p id="selectedBatchLabel" class="text-lg font-semibold text-[#fff4ea] mt-1">None</p>
+          </div>
+
+          <button onclick="loadSelectedBatchRoute()" class="rounded-2xl bg-[#7b5334] hover:bg-[#936445] transition px-5 py-3 font-medium text-[#fff4ea] shadow-lg">
+            View Route
+          </button>
+
+          <button onclick="traceSelectedBatch()" class="rounded-2xl bg-[#a06f47] hover:bg-[#b17c50] transition px-5 py-3 font-medium text-[#fff4ea] shadow-lg">
+            Trace Batch
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-8">
+      <div class="xl:col-span-2 rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#3b2416]/80 via-[#4e3424]/70 to-[#2a1a12]/80 backdrop-blur-2xl shadow-2xl p-6 lg:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-[#e7c9ad]/60">Live Coffee Intelligence</p>
+            <h2 id="resultTitle" class="text-3xl font-semibold text-[#fff4ea] mt-2">Dashboard Output</h2>
+          </div>
+          <div class="text-5xl">☕</div>
+        </div>
+
+        <div id="insightCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Status</p>
+            <p class="text-xl font-semibold text-[#fff4ea] mt-2">Ready</p>
+          </div>
+          <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Theme</p>
+            <p class="text-xl font-semibold text-[#fff4ea] mt-2">Espresso Luxe</p>
+          </div>
+          <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">View</p>
+            <p class="text-xl font-semibold text-[#fff4ea] mt-2">Structured Data</p>
+          </div>
+        </div>
+
+        <div id="prettyOutput" class="rounded-[1.5rem] bg-gradient-to-br from-[#f8efe6] to-[#efe0d0] text-[#3a261b] p-6 min-h-[260px] shadow-inner border border-[#d9b99a]/30">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">🫘</span>
+            <h3 class="text-xl font-semibold">Welcome to the coffee dashboard</h3>
+          </div>
+          <p class="leading-relaxed text-[#5a3a2a]">
+            Click one of the dashboard cards above to load live coffee supply chain information in a more polished format.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#24150f]/90 to-[#1a110d]/90 backdrop-blur-2xl shadow-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-[#e7c9ad]/60">Developer View</p>
+            <h3 class="text-2xl font-semibold text-[#fff4ea] mt-2">Raw JSON</h3>
+          </div>
+          <div class="text-3xl">⚙️</div>
+        </div>
+
+        <pre id="output" class="text-xs text-amber-50/90 whitespace-pre-wrap break-words min-h-[260px] leading-relaxed">Click a button to load data...</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "https://crispy-goldfish-pjrjw4x6xv63v4g-8000.app.github.dev";
+    let selectedBatchId = null;
+
+    function displayData(data) {
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    function setSelectedBatch(batchId) {
+      selectedBatchId = batchId;
+      document.getElementById("selectedBatchLabel").textContent = `Batch ${batchId}`;
+
+      const cards = document.querySelectorAll(".batch-card");
+      cards.forEach(card => {
+        if (card.dataset.batchId === String(batchId)) {
+          card.classList.add("ring-2", "ring-[#8c6144]", "scale-[1.01]");
+        } else {
+          card.classList.remove("ring-2", "ring-[#8c6144]", "scale-[1.01]");
+        }
+      });
+    }
+
+    function displayError(message) {
+      document.getElementById("resultTitle").textContent = "Request Error";
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-red-500/10 border border-red-300/20 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-red-200/70">Status</p>
+          <p class="text-xl font-semibold text-white mt-2">Failed</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Cause</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Fetch Error</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Action</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Check API</p>
+        </div>
+      `;
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-2xl">⚠️</span>
+          <h3 class="text-xl font-semibold">Something went wrong</h3>
+        </div>
+        <p class="leading-relaxed text-[#5a3a2a]">${message}</p>
+      `;
+      document.getElementById("output").textContent = "Error: " + message;
+    }
+
+    function renderBatches(data) {
+      const batches = Array.isArray(data) ? data : (data.batches || []);
+      document.getElementById("resultTitle").textContent = "Coffee Batches";
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Total Batches</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${batches.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Category</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Traceability</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Interaction</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Selectable</p>
+        </div>
+      `;
+
+      if (!batches.length) {
+        document.getElementById("prettyOutput").innerHTML = `
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">📦</span>
+            <h3 class="text-xl font-semibold">No batch data found</h3>
+          </div>
+          <p class="leading-relaxed text-[#5a3a2a]">The API returned no batches.</p>
+        `;
+        return;
+      }
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">📦</span>
+          <h3 class="text-xl font-semibold">Tracked Coffee Batches</h3>
+        </div>
+        <div class="grid gap-4">
+          ${batches.map((batch, index) => `
+            <button
+              onclick="setSelectedBatch(${batch.batch_id})"
+              data-batch-id="${batch.batch_id}"
+              class="batch-card text-left rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4 transition hover:bg-white/80 hover:-translate-y-0.5"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Batch ${index + 1}</p>
+                  <p class="font-semibold text-lg mt-2">ID: ${batch.batch_id}</p>
+                  <p class="mt-2 text-sm text-[#6b4632]">Owner: ${batch.owner ?? 'Unknown'}</p>
+                  <p class="mt-1 text-sm text-[#6b4632]">Value: ${batch.value ?? 'N/A'}</p>
+                </div>
+                <span class="text-3xl">🫘</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      if (batches[0]?.batch_id !== undefined) {
+        setSelectedBatch(batches[0].batch_id);
+      }
+    }
+
+    function renderAccounts(data) {
+      const accounts = data.accounts || [];
+      document.getElementById("resultTitle").textContent = "Blockchain Accounts";
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Accounts</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${accounts.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Layer</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Blockchain</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Status</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Connected</p>
+        </div>
+      `;
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">🔗</span>
+          <h3 class="text-xl font-semibold">Available Blockchain Wallets</h3>
+        </div>
+        <div class="grid gap-3">
+          ${accounts.map((account, index) => `
+            <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Account ${index + 1}</p>
+                  <p class="font-medium break-all mt-2">${account}</p>
+                </div>
+                <span class="text-2xl">🫘</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBlockchainStatus(data) {
+      const entries = Object.entries(data || {});
+      document.getElementById("resultTitle").textContent = "Blockchain Status";
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Endpoint</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Status</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Fields</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${entries.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Layer</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Chain Health</p>
+        </div>
+      `;
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">⚙️</span>
+          <h3 class="text-xl font-semibold">Blockchain Connection Overview</h3>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          ${entries.map(([key, value]) => `
+            <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+              <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">${key.replace(/_/g, ' ')}</p>
+              <p class="font-semibold text-lg mt-2 break-words">${typeof value === 'object' ? JSON.stringify(value) : value}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSummary(data) {
+      const entries = Object.entries(data || {});
+      document.getElementById("resultTitle").textContent = "Supply Chain Summary";
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Metrics</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${entries.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Perspective</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Operational</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Output</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Summary View</p>
+        </div>
+      `;
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">☕</span>
+          <h3 class="text-xl font-semibold">Coffee Supply Chain Overview</h3>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          ${entries.map(([key, value]) => `
+            <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+              <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">${key.replace(/_/g, ' ')}</p>
+              <p class="font-semibold text-lg mt-2 break-words">${typeof value === 'object' ? JSON.stringify(value) : value}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBatchRoute(data) {
+      const route = data.route || [];
+      document.getElementById("resultTitle").textContent = `Batch ${selectedBatchId} Route`;
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Selected Batch</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${selectedBatchId}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Stops</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${route.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">View</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Journey Map</p>
+        </div>
+      `;
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">🚚</span>
+          <h3 class="text-xl font-semibold">Batch Route Journey</h3>
+        </div>
+        <div class="space-y-4">
+          ${route.map((stop, index) => `
+            <div class="flex items-start gap-4">
+              <div class="flex flex-col items-center">
+                <div class="h-12 w-12 rounded-full bg-[#7f5539] text-white flex items-center justify-center shadow-lg font-semibold">${index + 1}</div>
+                ${index < route.length - 1 ? '<div class="w-1 h-10 bg-[#c69c72]/60 rounded-full mt-2"></div>' : ''}
+              </div>
+              <div class="flex-1 rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Node</p>
+                <p class="font-semibold text-lg mt-1">${stop.node ?? 'Unknown'}</p>
+                <p class="mt-2 text-sm text-[#6b4632]">Location: ${stop.location ?? 'Unknown'}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBatchTrace(data) {
+      const history = data.history || [];
+      document.getElementById("resultTitle").textContent = `Batch ${selectedBatchId} Trace`;
+      document.getElementById("insightCards").innerHTML = `
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Selected Batch</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${selectedBatchId}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Events</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">${history.length}</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Format</p>
+          <p class="text-xl font-semibold text-[#fff4ea] mt-2">Timeline</p>
+        </div>
+      `;
+
+      document.getElementById("prettyOutput").innerHTML = `
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">🧭</span>
+          <h3 class="text-xl font-semibold">Full Batch Timeline</h3>
+        </div>
+        <div class="space-y-5">
+          ${history.map((item, index) => `
+            <div class="flex items-start gap-4">
+              <div class="flex flex-col items-center">
+                <div class="h-12 w-12 rounded-full bg-[#a06f47] text-white flex items-center justify-center shadow-lg text-lg">
+                  ☕
+                </div>
+                ${index < history.length - 1 ? '<div class="w-1 h-16 bg-[#c69c72]/60 rounded-full mt-2"></div>' : ''}
+              </div>
+
+              <div class="flex-1 rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Stage</p>
+                    <p class="font-semibold text-xl mt-1">${item.stage ?? 'Unknown'}</p>
+                  </div>
+                  <div class="rounded-full bg-[#5c3926] text-[#fff4ea] px-4 py-2 text-sm font-medium w-fit">
+                    ${item.timestamp ?? 'No date'}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div class="rounded-xl bg-[#fff8f1]/70 p-4 border border-[#d9b99a]/30">
+                    <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Location</p>
+                    <p class="font-medium mt-2 text-[#3a261b]">${item.location ?? 'Unknown'}</p>
+                  </div>
+                  <div class="rounded-xl bg-[#fff8f1]/70 p-4 border border-[#d9b99a]/30">
+                    <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Actor</p>
+                    <p class="font-medium mt-2 text-[#3a261b]">${item.actor ?? 'Unknown'}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function loadBatches() {
+      try {
+        const res = await fetch(`${API_BASE}/batches`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderBatches(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+
+    async function loadAccounts() {
+      try {
+        const res = await fetch(`${API_BASE}/blockchain/accounts`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderAccounts(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+
+    async function loadBlockchainStatus() {
+      try {
+        const res = await fetch(`${API_BASE}/blockchain/status`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderBlockchainStatus(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+
+    async function loadSummary() {
+      try {
+        const res = await fetch(`${API_BASE}/supplychain/summary`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderSummary(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+
+    async function loadSelectedBatchRoute() {
+      if (selectedBatchId === null) {
+        displayError("Please load batches and select a batch first.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/batch/${selectedBatchId}/route`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderBatchRoute(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+
+    async function traceSelectedBatch() {
+      if (selectedBatchId === null) {
+        displayError("Please load batches and select a batch first.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/batch/${selectedBatchId}/trace`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        const data = await res.json();
+        displayData(data);
+        renderBatchTrace(data);
+      } catch (error) {
+        displayError(error.message);
+      }
+    }
+  </script>
+</body>
+</html>
