@@ -2,6 +2,7 @@ const API_BASE = "https://crispy-goldfish-pjrjw4x6xv63v4g-8000.app.github.dev";
 
 let selectedBatchId = null;
 let isLoading = false;
+let currentAccount = null;
 
 function byId(id) {
   return document.getElementById(id);
@@ -407,6 +408,58 @@ function renderBatchTrace(data) {
   `;
 }
 
+function renderTransactionResult(txHash) {
+  clearLoadingState();
+
+  byId("resultTitle").textContent = "MetaMask Transaction";
+  byId("insightCards").innerHTML = `
+    <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Wallet</p>
+      <p class="text-xl font-semibold text-[#fff4ea] mt-2">Connected</p>
+    </div>
+    <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Network</p>
+      <p class="text-xl font-semibold text-[#fff4ea] mt-2">Ganache</p>
+    </div>
+    <div class="rounded-3xl bg-green-500/10 border border-green-300/20 p-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-green-200/70">Status</p>
+      <p class="text-xl font-semibold text-white mt-2">Confirmed</p>
+    </div>
+  `;
+
+  byId("prettyOutput").innerHTML = `
+    <div class="flex items-center gap-3 mb-5">
+      <span class="text-2xl">💸</span>
+      <h3 class="text-xl font-semibold">Test Transaction Sent Successfully</h3>
+    </div>
+
+    <div class="grid gap-4">
+      <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Connected Account</p>
+        <p class="font-semibold text-lg mt-2 break-all">${currentAccount ?? "Unknown"}</p>
+      </div>
+
+      <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Transaction Hash</p>
+        <p class="font-semibold text-lg mt-2 break-all">${txHash}</p>
+      </div>
+
+      <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Transaction Type</p>
+        <p class="font-semibold text-lg mt-2">MetaMask Ganache Test Transfer</p>
+      </div>
+    </div>
+  `;
+
+  displayData({
+    status: "confirmed",
+    network: "Ganache",
+    account: currentAccount,
+    transaction_hash: txHash,
+    type: "MetaMask test transaction"
+  });
+}
+
 async function fetchJson(url, loadingTitle) {
   setLoadingState(loadingTitle);
 
@@ -484,5 +537,99 @@ async function traceSelectedBatch() {
     renderBatchTrace(data);
   } catch (error) {
     displayError(error.message);
+  }
+}
+
+async function connectWallet() {
+  if (!window.ethereum) {
+    alert("MetaMask is not installed");
+    return;
+  }
+
+  try {
+    const accounts = await window.ethereum.request({
+      method: "eth_requestAccounts"
+    });
+
+    currentAccount = accounts[0];
+
+    const walletStatus = byId("walletStatus");
+    const walletAddress = byId("walletAddress");
+
+    if (walletStatus) {
+      walletStatus.textContent = "Connected";
+    }
+
+    if (walletAddress) {
+      walletAddress.textContent = currentAccount;
+    }
+
+    byId("resultTitle").textContent = "Wallet Connected";
+    byId("insightCards").innerHTML = `
+      <div class="rounded-3xl bg-green-500/10 border border-green-300/20 p-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-green-200/70">Status</p>
+        <p class="text-xl font-semibold text-white mt-2">Connected</p>
+      </div>
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Wallet</p>
+        <p class="text-xl font-semibold text-[#fff4ea] mt-2">MetaMask</p>
+      </div>
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#e7c9ad]/60">Network</p>
+        <p class="text-xl font-semibold text-[#fff4ea] mt-2">Ganache</p>
+      </div>
+    `;
+
+    byId("prettyOutput").innerHTML = `
+      <div class="flex items-center gap-3 mb-5">
+        <span class="text-2xl">🔗</span>
+        <h3 class="text-xl font-semibold">MetaMask Wallet Connected</h3>
+      </div>
+      <div class="rounded-2xl bg-white/60 border border-[#d9b99a]/40 p-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8c6144]">Connected Address</p>
+        <p class="font-semibold text-lg mt-2 break-all">${currentAccount}</p>
+      </div>
+    `;
+
+    displayData({
+      status: "connected",
+      wallet: currentAccount,
+      network: "Ganache"
+    });
+  } catch (error) {
+    console.error(error);
+    alert("Wallet connection failed");
+  }
+}
+
+async function sendTestTransaction() {
+  if (!window.ethereum) {
+    alert("MetaMask is not installed");
+    return;
+  }
+
+  if (!currentAccount) {
+    alert("Connect wallet first");
+    return;
+  }
+
+  try {
+    setLoadingState("Sending MetaMask transaction...");
+
+    const txHash = await window.ethereum.request({
+      method: "eth_sendTransaction",
+      params: [
+        {
+          from: currentAccount,
+          to: currentAccount,
+          value: "0x38D7EA4C68000"
+        }
+      ]
+    });
+
+    renderTransactionResult(txHash);
+  } catch (error) {
+    console.error(error);
+    displayError("Transaction failed or was rejected in MetaMask.");
   }
 }

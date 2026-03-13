@@ -22,6 +22,7 @@
       <div class="absolute inset-0 bg-gradient-to-r from-[#4b2f22]/40 via-transparent to-[#a06f47]/10"></div>
       <div class="relative px-8 py-10 lg:px-12 lg:py-14">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          
           <div class="max-w-3xl">
             <div class="inline-flex items-center gap-2 rounded-full border border-[#f3d9bc]/20 bg-[#f3d9bc]/10 px-4 py-2 text-sm text-[#f7dfc4] mb-5">
               <span>☕</span>
@@ -35,6 +36,26 @@
             <p class="mt-4 text-base lg:text-lg text-[#ecd8c8]/80 max-w-2xl leading-relaxed">
               Explore coffee batches, blockchain health, wallet accounts, and supply chain insights through a premium dashboard inspired by espresso, crema, and roasted bean tones.
             </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <button onclick="connectWallet()" class="rounded-2xl bg-[#c58b5a] hover:bg-[#d9a36e] transition px-5 py-3 font-semibold text-[#2a1b14] shadow-lg">
+                🔗 Connect MetaMask
+              </button>
+
+              <button onclick="sendTestTransaction()" class="rounded-2xl bg-[#7b5334] hover:bg-[#936445] transition px-5 py-3 font-semibold text-[#fff4ea] shadow-lg">
+                💸 Send Test Transaction
+              </button>
+
+              <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 min-w-[240px]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#e7c9ad]/60">Wallet Status</p>
+                <p id="walletStatus" class="text-sm font-medium text-[#fff4ea] mt-1">Not connected</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 min-w-[240px]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#e7c9ad]/60">Connected Address</p>
+                <p id="walletAddress" class="text-sm font-medium text-[#fff4ea] mt-1 break-all">Not connected</p>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 gap-4 min-w-[260px]">
