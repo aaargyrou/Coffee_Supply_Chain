@@ -1,3 +1,4 @@
+from api.blockchain_connection import get_blockchain_status, get_accounts
 from fastapi import APIRouter
 from api.blockchain_service import get_batches
 
@@ -91,4 +92,15 @@ def supplychain_summary():
         "total_batches": total_batches,
         "total_value_eth": total_value_eth,
         "owners": owners
+    }
+
+@router.get("/blockchain/status")
+def blockchain_status():
+    return get_blockchain_status()
+
+
+@router.get("/blockchain/accounts")
+def blockchain_accounts():
+    return {
+        "accounts": get_accounts()
     }
