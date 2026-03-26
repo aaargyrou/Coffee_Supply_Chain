@@ -1,4 +1,4 @@
-const API_BASE = "https://crispy-goldfish-pjrjw4x6xv63v4g-8000.app.github.dev";
+const API_BASE = "https://vigilant-space-waffle-45jj6vpj5j93qpx9-8000.app.github.dev";
 
 let selectedBatchId = null;
 let isLoading = false;
